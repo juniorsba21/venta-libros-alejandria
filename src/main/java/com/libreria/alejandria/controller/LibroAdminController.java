@@ -7,6 +7,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/admin/libros")
@@ -48,8 +50,13 @@ public class LibroAdminController {
     }
 
 @PostMapping("/eliminar/{id}")
-public String eliminar(@PathVariable Long id) {
-    libroService.eliminar(id);
+public String eliminar(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    try {
+        libroService.eliminar(id);
+        redirectAttributes.addFlashAttribute("mensaje", "Libro eliminado.");
+    } catch (DataIntegrityViolationException e) {
+        redirectAttributes.addFlashAttribute("error", "No se puede eliminar: el libro tiene pedidos asociados.");
+    }
     return "redirect:/admin";
 }
 }

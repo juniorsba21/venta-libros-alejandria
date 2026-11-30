@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alejandría | Librería</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/img/favicon.ico}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
@@ -13,192 +13,207 @@
 
 <body>
 
-    <!-- Implementacion del header -->
     <div th:replace="~{fragments/header :: header}"></div>
 
-<section class="py-5">
-    <div class="container">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
 
-        <div class="row align-items-center">
+                <div class="col-12 col-md-6">
+                    <span class="hero-etiqueta">Librería Alejandría</span>
+                    <h1>Encuentra tu próxima historia</h1>
+                    <p class="lead">
+                        Descubre libros para aprender, imaginar y disfrutar.
+                        Explora nuestro catálogo y encuentra una lectura para cada momento.
+                    </p>
+                    <a th:href="@{/libros}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-book"></i> Ver catálogo
+                    </a>
+                    <a th:href="@{/registro}" class="btn btn-outline-marron btn-lg ms-2"
+                        th:if="${#authorization.expression('isAnonymous()')}">
+                        Crear cuenta
+                    </a>
+                </div>
 
-            <div class="col-12 col-md-6">
-
-                <p class="text-primary">
-                    Librería Alejandría
-                </p>
-
-                <h1>
-                    Encuentra tu próxima historia
-                </h1>
-
-                <p class="lead">
-                    Descubre libros para aprender, imaginar y disfrutar.
-                    Explora nuestro catálogo y encuentra una lectura para cada momento.
-                </p>
-                <!-- Botón para ver el catálogo -->
-                <a th:href="@{/libros}" class="btn btn-primary">
-                    <i class="bi bi-book"></i>
-                    Ver catálogo
-                </a>
-
-            </div>
-
-            <div class="col-12 col-md-6 mt-4">
-                <!-- Imagen de los libros -->
-                <img th:src="@{/img/libros.jpg}" class="img-fluid" alt="Libros de la librería">
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<section class="py-5 bg-light">
-    <div class="container">
-
-        <div class="text-center mb-4">
-
-            <h2>
-                Explora nuestras categorías
-            </h2>
-
-            <p>
-                Encuentra libros según tus intereses.
-            </p>
-
-        </div>
-
-        <!-- Catergorias -->
-        <div class="row">
-            <!-- Implementación de la card de cada categoría -->
-                                                        <!-- categoria: variable local / categorias: lista/arreglo-->
-            <div class="col-12 col-md-6 col-lg-3 mb-3" th:each="categoria : ${categorias}"> <!-- por cada categoria en la lista se repite el elemento -->
-                <div class="card text-center">
-
-                    <div class="card-body">
-                        <!-- Icono de la categoría -->
-                        <i th:class="'bi ' + ${categoria.icono} + ' fs-1'"></i>
-                        <!-- Nombre de la categoría -->
-                        <h5 class="card-title" th:text="${categoria.nombre}">
-                            Literatura
-                        </h5>
-                        <!-- Descripción de la categoría -->
-                        <p class="card-text" th:text="${categoria.descripcion}">
-                            Novelas y obras para disfrutar de una buena historia.
-                        </p>
-                        <!-- Botón para ver libros de la categoría y el id de identificacion de cada categoria -->
-                        <a th:href="@{/libros(category=${categoria.id})}" class="btn btn-primary">
-                            Ver libros
-                        </a>
-
+                <div class="col-12 col-md-6">
+                    <div class="portadas" th:unless="${#lists.isEmpty(librosDestacados)}">
+                        <img th:each="libro, fila : ${librosDestacados}" th:src="@{'/img/' + ${libro.imagen}}"
+                            th:alt="${libro.titulo}" th:classappend="'portada-' + ${fila.count}"
+                            onerror="this.onerror=null;this.src='/img/libros.jpg'">
                     </div>
+                    <img th:if="${#lists.isEmpty(librosDestacados)}" th:src="@{/img/libros.jpg}"
+                        alt="Libros de la librería">
+                </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="bg-white">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-6 col-lg-3 beneficio">
+                    <i class="bi bi-truck"></i>
+                    <h6>Envíos a todo el país</h6>
+                    <p>Recibe tus libros en casa.</p>
+                </div>
+                <div class="col-6 col-lg-3 beneficio">
+                    <i class="bi bi-shield-check"></i>
+                    <h6>Compra segura</h6>
+                    <p>Tus datos siempre protegidos.</p>
+                </div>
+                <div class="col-6 col-lg-3 beneficio">
+                    <i class="bi bi-headset"></i>
+                    <h6>Atención personalizada</h6>
+                    <p>Te ayudamos a elegir tu lectura.</p>
+                </div>
+                <div class="col-6 col-lg-3 beneficio">
+                    <i class="bi bi-tag"></i>
+                    <h6>Buenos precios</h6>
+                    <p>Libros para todos los bolsillos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="seccion-beige">
+        <div class="container">
+
+            <div class="text-center mb-4">
+                <h2>Explora nuestras categorías</h2>
+                <p>Encuentra libros según tus intereses.</p>
+            </div>
+
+            <div class="row categorias-row">
+                <div class="col-12 col-md-6 col-lg-3 mb-3" th:each="categoria : ${categorias}">
+                    <div class="card card-hover text-center">
+                        <div class="card-body">
+                            <div class="icono-categoria">
+                                <i th:class="'bi ' + ${categoria.icono}"></i>
+                            </div>
+                            <h5 class="card-title" th:text="${categoria.nombre}">Literatura</h5>
+                            <p class="card-text" th:text="${categoria.descripcion}">
+                                Novelas y obras para disfrutar de una buena historia.
+                            </p>
+                            <a th:href="@{/libros(categoria=${categoria.id})}" class="btn btn-primary">
+                                Ver libros
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
         </div>
+    </section>
 
-    </div>
-</section>
+    <!-- LIBROS DESTACADOS -->
+    <section>
+        <div class="container">
 
-<section class="py-5">
-    <div class="container">
+            <div class="text-center mb-4">
+                <h2>Libros destacados</h2>
+                <p>Algunos de los títulos que puedes encontrar en Alejandría.</p>
+            </div>
 
-        <div class="text-center mb-4">
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 mb-4" th:each="libro : ${librosDestacados}">
+                    <div class="card card-hover">
+                        <img th:src="@{'/img/' + ${libro.imagen}}" class="card-img-top" th:alt="${libro.titulo}"
+                            onerror="this.onerror=null;this.src='/img/libros.jpg'">
 
-            <h2>
-                Libros destacados
-            </h2>
+                        <div class="card-body">
+                            <span class="badge badge-categoria mb-2"
+                                th:text="${libro.categoria.nombre}">Literatura</span>
+                            <h5 class="card-title" th:text="${libro.titulo}">El Hobbit</h5>
+                            <p class="text-muted mb-2" th:text="${libro.autor}">J. R. R. Tolkien</p>
+                            <p class="card-text" th:text="${#strings.abbreviate(libro.descripcion, 90)}">
+                                Una aventura fantástica llena de viajes y lugares sorprendentes.
+                            </p>
+                            <p>
+                                <span class="precio"
+                                    th:text="'S/. ' + ${#numbers.formatDecimal(libro.precio, 1, 2)}">S/. 49.00</span>
+                                <span class="badge bg-danger ms-2" th:if="${libro.stock == 0}">Agotado</span>
+                            </p>
+                            <a th:href="@{/libros/{id}(id=${libro.id})}" class="btn btn-primary">
+                                Ver detalle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            <p>
-                Algunos de los títulos que puedes encontrar en Alejandría.
-            </p>
+            <div class="text-center mt-4">
+                <a th:href="@{/libros}" class="btn btn-success">Ver todos los libros</a>
+            </div>
 
         </div>
-<!-- Libros destacados -->
-        <div class="row">
-            <!-- Implementación de la card de cada libro en este caso la lista de libros destacados -->
-            <div class="col-12 col-md-6 col-lg-4 mb-3" th:each="libro : ${librosDestacados}">
-                <div class="card">
-                    <!-- Imagen del libro -->
-                    <img th:src="@{'/img/' + ${libro.imagen}}" class="card-img-top" th:alt="${libro.titulo}">
+    </section>
 
-                    <div class="card-body">
-                        <!-- Título del libro -->
-                        <h5 class="card-title" th:text="${libro.titulo}">
-                            El Hobbit
-                        </h5>
-                        <!-- Autor del libro -->
-                        <p class="card-text" th:text="${libro.autor}">
-                            J. R. R. Tolkien
-                        </p>
-                        <!-- Descripción del libro -->
-                        <p class="card-text" th:text="${libro.descripcion}">
-                            Una aventura fantástica llena de viajes y lugares sorprendentes.
-                        </p>
-                        <!-- Precio del libro -->
-                        <p class="fw-bold" th:text="'S/. ' + ${libro.precio}">
-                            S/. 49.00
-                        </p>
-                        <!-- Botón para ver el catálogo -->
-                        <a th:href="@{/libros}" class="btn btn-primary">
-                            Ver catálogo
-                        </a>
+    <!-- TESTIMONIOS (textos de ejemplo) -->
+    <section class="bg-white">
+        <div class="container">
 
+            <div class="text-center mb-4">
+                <h2>Lo que dicen nuestros lectores</h2>
+                <p>Historias de quienes ya encontraron su próximo libro.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="testimonio">
+                        <div class="estrellas">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i>
+                        </div>
+                        <p>“Encontré justo el libro que buscaba para mi carrera. La atención fue excelente.”</p>
+                        <p class="autor">Ana, Lima</p>
                     </div>
-
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="testimonio">
+                        <div class="estrellas">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i>
+                        </div>
+                        <p>“Un catálogo variado y bien organizado. Ya les recomendé la librería a mis amigos.”</p>
+                        <p class="autor">Carlos, Arequipa</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="testimonio">
+                        <div class="estrellas">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                                class="bi bi-star-half"></i>
+                        </div>
+                        <p>“Me encantó poder revisar los detalles de cada libro antes de decidirme.”</p>
+                        <p class="autor">Lucía, Trujillo</p>
+                    </div>
                 </div>
             </div>
 
         </div>
+    </section>
 
-        <div class="text-center mt-4">
-
-            <a th:href="@{/libros}" class="btn btn-success">
-                Ver todos los libros
-            </a>
-
+    <!-- FRASE -->
+    <section class="frase-band">
+        <div class="container">
+            <i class="bi bi-quote"></i>
+            <blockquote>Cada libro es una puerta a otro mundo.</blockquote>
+            <small>Librería Alejandría</small>
         </div>
+    </section>
 
-    </div>
-</section>
+    <div th:replace="~{fragments/footer :: footer}"></div>
 
-<section class="py-5 color">
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-12 col-md-8">
-
-                <h2>
-                    Una buena lectura siempre es una buena idea.
-                </h2>
-
-                <p>
-                    Explora nuestro catálogo y encuentra el libro que estabas buscando.
-                </p>
-
-            </div>
-
-            <div class="col-12 col-md-4">
-
-                <a th:href="@{/libros}" class="btn btn-primary">
-                    Explorar catálogo
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- Implementación del fragmento del footer -->
-<div th:replace="~{fragments/footer :: footer}"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script th:src="@{/js/script.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/script.js}"></script>
 
 </body>
+
 </html>
